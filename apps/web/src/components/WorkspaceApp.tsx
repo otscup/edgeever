@@ -3389,6 +3389,7 @@ export const WorkspaceApp = ({
                   onOpenAssets={handleOpenAssets}
                   onOpenTags={handleOpenTags}
                   onOpenTemplates={handleOpenTemplates}
+                  onOpenImport={() => noteImport.open(undefined, createMemoNotebookId ?? defaultMemoNotebookId ?? "")}
                   pluginHost={pluginHost}
                   onOpenPluginManager={handleOpenPluginManager}
                   onOpenSettings={handleOpenSettings}
@@ -3627,6 +3628,11 @@ export const WorkspaceApp = ({
                     onOpenTemplates={handleOpenTemplates}
                     onOpenAiPrompts={handleOpenAiPrompts}
                     onOpenMemo={handleOpenPluginNote}
+                    onOpenNotebook={(notebookId) => {
+                      setSearch("");
+                      setMemoFilterMode("all");
+                      handleSelectNotebook(notebookId);
+                    }}
                     imageCompressionEnabled={imageCompressionEnabled}
                     onImageCompressionChange={setImageCompressionEnabled}
                     shortcutSettings={shortcutSettings}

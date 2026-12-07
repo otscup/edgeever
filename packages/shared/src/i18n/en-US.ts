@@ -1,5 +1,5 @@
 import { errorScreensEnUS } from "./error-screens-en-US";
-import { noteImportEnUS } from "./note-import";
+import { noteImportEnUS } from "./note-import/en-US";
 import { memoTemplateSeedTranslations } from "../memo-template-seeds";
 
 // Shared by the PWA and native mobile clients.
@@ -1188,6 +1188,7 @@ export const enUS = {
       },
     },
     imageCompressionTitle: "Compress note images",
+    imageCompressionDescription: "Convert large images to WebP before upload while preserving long-screenshot width and skipping small or animated images. Turn off to always keep originals.",
     imageCompressionAria: "Compress note images",
     showDescendantNotesTitle: "Show notes from sub-notebooks",
     showDescendantNotesAria: "Show notes from sub-notebooks in parent notebooks",
@@ -1195,6 +1196,12 @@ export const enUS = {
       title: "Launch at startup",
       aria: "Launch EdgeEver at startup",
       requiresApproval: "Allow EdgeEver in System Settings to finish turning this on.",
+      saveFailed: "Could not save this setting.",
+    },
+    menuBar: {
+      title: "Auto-hide menu bar",
+      description: "Hide the window menu bar by default. Press Alt to show it when needed.",
+      aria: "Auto-hide window menu bar",
       saveFailed: "Could not save this setting.",
     },
     spellcheckTitle: "Underline spelling mistakes",
@@ -2192,7 +2199,6 @@ export const enUS = {
     imageBuildSource: "Image build source",
     containerImageSources: {
       "official-ghcr": "GitHub Container Registry (GHCR)",
-      "official-cn-mirror": "Official mainland China mirror",
       custom: "Custom image",
       unknown: "Unknown",
     },

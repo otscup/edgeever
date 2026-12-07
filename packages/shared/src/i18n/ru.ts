@@ -1,4 +1,4 @@
-import { noteImportRu } from "./note-import";
+import { noteImportRu } from "./note-import/ru";
 import { memoTemplateSeedTranslations } from "../memo-template-seeds";
 
 // Shared by the PWA and native mobile clients.
@@ -1207,6 +1207,7 @@ export const ru = {
       },
     },
     imageCompressionTitle: "Сжимать изображения в заметках",
+    imageCompressionDescription: "Конвертировать большие изображения в WebP перед загрузкой, сохраняя ширину длинных скриншотов и пропуская небольшие или анимированные файлы. Отключите, чтобы всегда сохранять оригиналы.",
     imageCompressionAria: "Сжимать изображения в заметках",
     showDescendantNotesTitle: "Показывать заметки из вложенных блокнотов",
     showDescendantNotesAria: "Показывать в родительском блокноте заметки из вложенных блокнотов",
@@ -1214,6 +1215,12 @@ export const ru = {
       title: "Запускать при включении",
       aria: "Запускать EdgeEver при включении компьютера",
       requiresApproval: "Разрешите EdgeEver в настройках системы, чтобы включение завершилось.",
+      saveFailed: "Не удалось сохранить эту настройку.",
+    },
+    menuBar: {
+      title: "Автоматически скрывать строку меню",
+      description: "Скрывать строку меню окна по умолчанию. Нажмите Alt, чтобы показать её при необходимости.",
+      aria: "Автоматически скрывать строку меню окна",
       saveFailed: "Не удалось сохранить эту настройку.",
     },
     spellcheckTitle: "Подчёркивать орфографические ошибки",
@@ -2211,7 +2218,6 @@ export const ru = {
     imageBuildSource: "Источник сборки образа",
     containerImageSources: {
       "official-ghcr": "GitHub Container Registry (GHCR)",
-      "official-cn-mirror": "Официальное зеркало для материкового Китая",
       custom: "Пользовательский образ",
       unknown: "Неизвестно",
     },

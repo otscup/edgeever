@@ -1,4 +1,4 @@
-import { noteImportEs } from "./note-import";
+import { noteImportEs } from "./note-import/es";
 import { memoTemplateSeedTranslations } from "../memo-template-seeds";
 
 // Shared by the PWA and native mobile clients.
@@ -1346,6 +1346,7 @@ export const es = {
       }
     },
     "imageCompressionTitle": "Comprimir imágenes de notas",
+    "imageCompressionDescription": "Convierte imágenes grandes a WebP antes de subirlas, conservando el ancho de capturas largas y omitiendo imágenes pequeñas o animadas. Desactívalo para conservar siempre los originales.",
     "imageCompressionAria": "Comprimir imágenes de notas",
     "showDescendantNotesTitle": "Mostrar notas de subcuadernos",
     "showDescendantNotesAria": "Mostrar notas de subcuadernos en los cuadernos superiores",
@@ -1353,6 +1354,12 @@ export const es = {
       "title": "Abrir al iniciar sesión",
       "aria": "Iniciar EdgeEver al arrancar el sistema",
       "requiresApproval": "Permite EdgeEver en los Ajustes del Sistema para completar la activación.",
+      "saveFailed": "No se pudo guardar esta configuración."
+    },
+    "menuBar": {
+      "title": "Ocultar barra de menú automáticamente",
+      "description": "Oculta la barra de menú de la ventana de forma predeterminada. Pulsa Alt para mostrarla cuando la necesites.",
+      "aria": "Ocultar automáticamente la barra de menú de la ventana",
       "saveFailed": "No se pudo guardar esta configuración."
     },
     "spellcheckTitle": "Subrayar errores ortográficos",
@@ -2360,7 +2367,6 @@ export const es = {
     "imageBuildSource": "Origen de compilación de la imagen",
     "containerImageSources": {
       "official-ghcr": "GitHub Container Registry (GHCR)",
-      "official-cn-mirror": "Espejo oficial de China continental",
       "custom": "Imagen personalizada",
       "unknown": "Desconocido"
     },

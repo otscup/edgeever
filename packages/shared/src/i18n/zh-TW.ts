@@ -1,4 +1,4 @@
-import { noteImportZhTW } from "./note-import";
+import { noteImportZhTW } from "./note-import/zh-TW";
 import { memoTemplateSeedTranslations } from "../memo-template-seeds";
 
 // Shared by the PWA and native mobile clients.
@@ -1207,6 +1207,7 @@ export const zhTW = {
       },
     },
     imageCompressionTitle: "壓縮筆記內圖片",
+    imageCompressionDescription: "上傳前將大圖轉為 WebP 以節省空間，自動保護長截圖寬度並跳過小圖與動圖；關閉可始終保留原圖。",
     imageCompressionAria: "是否壓縮筆記內圖片",
     showDescendantNotesTitle: "父筆記本中顯示子筆記本筆記",
     showDescendantNotesAria: "是否在父筆記本中顯示子筆記本中的筆記",
@@ -1214,6 +1215,12 @@ export const zhTW = {
       title: "開機後啟動",
       aria: "開機後啟動 EdgeEver",
       requiresApproval: "還需要在系統設定裡允許 EdgeEver 開機後啟動。",
+      saveFailed: "無法儲存這項設定。",
+    },
+    menuBar: {
+      title: "自動隱藏選單列",
+      description: "預設隱藏視窗頂部選單列，需要時可按 Alt 鍵顯示。",
+      aria: "自動隱藏視窗頂部選單列",
       saveFailed: "無法儲存這項設定。",
     },
     spellcheckTitle: "標記拼寫錯誤",
@@ -2211,7 +2218,6 @@ export const zhTW = {
     imageBuildSource: "映象構建來源",
     containerImageSources: {
       "official-ghcr": "GitHub Container Registry（GHCR）",
-      "official-cn-mirror": "中國大陸官方映象",
       custom: "自定義映象",
       unknown: "未知",
     },

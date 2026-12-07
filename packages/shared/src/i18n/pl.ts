@@ -1,4 +1,4 @@
-import { noteImportPl } from "./note-import";
+import { noteImportPl } from "./note-import/pl";
 import { memoTemplateSeedTranslations } from "../memo-template-seeds";
 
 // Shared by the PWA and native mobile clients.
@@ -1196,6 +1196,7 @@ export const pl = {
       },
     },
     imageCompressionTitle: "Kompresuj obrazy w notatkach",
+    imageCompressionDescription: "Konwertuj duże obrazy do WebP przed przesłaniem, zachowując szerokość długich zrzutów ekranu i pomijając małe lub animowane obrazy. Wyłącz, aby zawsze zachowywać oryginały.",
     imageCompressionAria: "Kompresuj obrazy w notatkach",
     showDescendantNotesTitle: "Pokazuj notatki z podnotatników",
     showDescendantNotesAria: "Pokazuj notatki z podnotatników w notatnikach nadrzędnych",
@@ -1203,6 +1204,12 @@ export const pl = {
       title: "Uruchamiaj po włączeniu komputera",
       aria: "Uruchamiaj EdgeEver po włączeniu komputera",
       requiresApproval: "Zezwól EdgeEver w ustawieniach systemu, aby dokończyć włączanie.",
+      saveFailed: "Nie udało się zapisać tego ustawienia.",
+    },
+    menuBar: {
+      title: "Automatycznie ukrywaj pasek menu",
+      description: "Domyślnie ukrywa pasek menu okna. Naciśnij Alt, aby wyświetlić go w razie potrzeby.",
+      aria: "Automatycznie ukrywaj pasek menu okna",
       saveFailed: "Nie udało się zapisać tego ustawienia.",
     },
     spellcheckTitle: "Podkreślaj błędy pisowni",
@@ -2200,7 +2207,6 @@ export const pl = {
     imageBuildSource: "Źródło budowy obrazu",
     containerImageSources: {
       "official-ghcr": "GitHub Container Registry (GHCR)",
-      "official-cn-mirror": "Oficjalny mirror dla Chin kontynentalnych",
       custom: "Własny obraz",
       unknown: "Nieznane",
     },
