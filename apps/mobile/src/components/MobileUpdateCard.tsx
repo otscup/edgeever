@@ -45,7 +45,7 @@ export const MobileUpdateCard = () => {
           onPress={() => void openUpdate()}
           style={[styles.button, busy && styles.buttonDisabled]}
         >
-          {status === "downloading" ? <ActivityIndicator color="#2a3037" size="small" /> : <RefreshCw color="#2a3037" size={16} />}
+          {status === "downloading" ? <ActivityIndicator color="#047857" size="small" /> : <RefreshCw color="#047857" size={16} />}
           <Text style={styles.buttonText}>{openLabel}</Text>
         </Pressable>
       ) : null}
@@ -56,7 +56,7 @@ export const MobileUpdateCard = () => {
         onPress={() => void checkForUpdate()}
         style={[styles.button, busy && styles.buttonDisabled]}
       >
-        {status === "checking" ? <ActivityIndicator color="#2a3037" size="small" /> : <RefreshCw color="#2a3037" size={16} />}
+        {status === "checking" ? <ActivityIndicator color="#047857" size="small" /> : <RefreshCw color="#047857" size={16} />}
         <Text style={styles.buttonText}>{checkLabel}</Text>
       </Pressable>
       {!isSupported ? (
@@ -79,7 +79,7 @@ const baseStyles = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: "#2a3037",
+    color: "#0f172a",
     fontSize: 14,
     fontWeight: "700",
   },
@@ -91,14 +91,13 @@ const baseStyles = StyleSheet.create({
   version: {
     color: "#64748b",
     fontSize: 12,
-    fontVariant: ["tabular-nums"],
     lineHeight: 17,
   },
   button: {
     alignItems: "center",
     alignSelf: "flex-start",
-    backgroundColor: "#f1f5f9",
-    borderColor: "#e2e8f0",
+    backgroundColor: "#ecfdf5",
+    borderColor: "#a7f3d0",
     borderRadius: 8,
     borderWidth: 1,
     flexDirection: "row",
@@ -110,7 +109,7 @@ const baseStyles = StyleSheet.create({
     opacity: 0.65,
   },
   buttonText: {
-    color: "#2a3037",
+    color: "#047857",
     fontSize: 13,
     fontWeight: "700",
   },

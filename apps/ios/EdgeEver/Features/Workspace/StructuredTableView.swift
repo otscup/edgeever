@@ -38,8 +38,8 @@ struct StructuredTableView: View {
         document.records.count >= StructuredTableDocument.recordLimit
     }
 
-    private var fabFill: Color { AppTheme.charcoalAction }
-    private var fabForeground: Color { AppTheme.primaryActionText }
+    private var fabFill: Color { Color(light: 0x27272A, dark: 0xE2E8F0) }
+    private var fabForeground: Color { Color(light: 0xFFFFFF, dark: 0x0F172A) }
 
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
@@ -165,8 +165,6 @@ struct StructuredTableView: View {
                     .frame(width: 30, height: 30)
                     .background(AppTheme.searchFill)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
-                    .frame(minWidth: 44, minHeight: 44)
-                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
 
@@ -185,13 +183,10 @@ struct StructuredTableView: View {
                     .frame(width: 30, height: 30)
                     .background(active ? fabFill : AppTheme.searchFill)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
-                    .frame(minWidth: 44, minHeight: 44)
-                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
         }
-        .padding(.leading, 12)
-        .padding(.trailing, 4)
+        .padding(.horizontal, 12)
         .frame(height: 44)
         .background(AppTheme.card)
         .overlay(alignment: .bottom) {
@@ -243,11 +238,8 @@ struct StructuredTableView: View {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 14))
                         .foregroundStyle(AppTheme.secondary)
-                        .frame(minWidth: 44, minHeight: 44)
-                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .padding(.trailing, -10)
             }
         }
         .padding(.horizontal, 10)
@@ -517,14 +509,12 @@ struct StructuredTableRecordEditorSheet: View {
                              : env.preferences.t("记录详情", en: "Record details", pl: "Szczegóły rekordu"))
                             .font(.system(size: 15, weight: .semibold))
                         if record != nil, let idx = recordIndex, recordTotal > 1 {
-                            HStack(spacing: 2) {
+                            HStack(spacing: 10) {
                                 Button {
                                     requestNavigate(-1)
                                 } label: {
                                     Image(systemName: "chevron.left")
                                         .font(.system(size: 11, weight: .semibold))
-                                        .frame(minWidth: 44, minHeight: 44)
-                                        .contentShape(Rectangle())
                                 }
                                 .disabled(!canGoPrev || saving)
                                 Text("\(idx + 1) / \(recordTotal)")
@@ -535,8 +525,6 @@ struct StructuredTableRecordEditorSheet: View {
                                 } label: {
                                     Image(systemName: "chevron.right")
                                         .font(.system(size: 11, weight: .semibold))
-                                        .frame(minWidth: 44, minHeight: 44)
-                                        .contentShape(Rectangle())
                                 }
                                 .disabled(!canGoNext || saving)
                             }
@@ -599,7 +587,6 @@ struct StructuredTableRecordEditorSheet: View {
                 hydrateDrafts()
             }
         }
-        .preferredColorScheme(env.preferences.colorScheme)
     }
 
     private func requestNavigate(_ delta: Int) {
@@ -637,7 +624,6 @@ struct StructuredTableRecordEditorSheet: View {
                         }
                     )
                 )
-                .tint(AppTheme.switchTint)
                 .disabled(readOnly)
             case .select:
                 Picker(

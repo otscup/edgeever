@@ -346,8 +346,7 @@ struct WorkspaceView: View {
                         Image(systemName: "xmark")
                             .font(.system(size: 16, weight: .semibold))
                             .foregroundStyle(AppTheme.slate)
-                            .frame(minWidth: 44, minHeight: 44)
-                            .contentShape(Rectangle())
+                            .frame(width: 38, height: 38)
                     }
                     Text(store.selectedMemoIds.isEmpty
                         ? env.preferences.t("选择笔记", en: "Select notes", pl: "Wybierz notatki")
@@ -399,15 +398,15 @@ struct WorkspaceView: View {
                     Image(systemName: "ellipsis")
                         .font(.system(size: 18, weight: .semibold))
                         .foregroundStyle(AppTheme.slate)
-                        .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
-                        .contentShape(Rectangle())
+                        .frame(width: MobileUIMetrics.compactControlHeight, height: MobileUIMetrics.compactControlHeight)
+                        .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(env.preferences.t("列表选项", en: "List options", pl: "Opcje listy"))
             }
             .padding(.bottom, 12)
 
-            HStack(spacing: 4) {
+            HStack(spacing: 8) {
                 HStack(spacing: 8) {
                     Image(systemName: "magnifyingglass")
                         .font(.system(size: 15, weight: .semibold))
@@ -427,11 +426,9 @@ struct WorkspaceView: View {
                             Image(systemName: "xmark")
                                 .font(.system(size: 11, weight: .bold))
                                 .foregroundStyle(AppTheme.secondary)
-                                .frame(minWidth: 44, minHeight: 44)
-                                .contentShape(Rectangle())
+                                .frame(width: 28, height: 28)
                         }
                         .buttonStyle(.plain)
-                        .padding(.trailing, -12)
                         .transition(.scale.combined(with: .opacity))
                     }
                 }
@@ -443,7 +440,6 @@ struct WorkspaceView: View {
                     Capsule().stroke(searchActive ? AppTheme.accentBright : Color.clear, lineWidth: 1)
                 )
                 .animation(Motion.search, value: searchActive)
-                .padding(.trailing, 4)
 
                 filterChip(
                     active: store.filter == .pinned,
@@ -497,7 +493,7 @@ struct WorkspaceView: View {
                     Text(env.preferences.t("正在搜索", en: "Searching", pl: "Wyszukiwanie"))
                         .font(.system(size: 12, weight: .bold))
                 }
-                .foregroundStyle(AppTheme.primaryActionText)
+                .foregroundStyle(.white)
                 .padding(.horizontal, 8)
                 .padding(.vertical, 4)
                 .background(AppTheme.accentAction)
@@ -574,8 +570,6 @@ struct WorkspaceView: View {
                 .background(active ? AppTheme.filterActive : AppTheme.card)
                 .clipShape(Circle())
                 .overlay(Circle().stroke(active ? AppTheme.filterActive : AppTheme.border, lineWidth: 1))
-                .frame(minWidth: 44, minHeight: 44)
-                .contentShape(Rectangle())
                 .accessibilityLabel(label)
         }
         .buttonStyle(.plain)
@@ -624,19 +618,13 @@ struct WorkspaceView: View {
                         .font(.system(size: 22, weight: .semibold))
                         .foregroundStyle(canCreate ? .white : AppTheme.disabledText)
                         .frame(width: createSize, height: createSize)
-                        .background {
-                            if canCreate {
-                                AppTheme.newNoteGradient
-                            } else {
-                                AppTheme.disabledFill
-                            }
-                        }
+                        .background(canCreate ? AppTheme.accentAction : AppTheme.disabledFill)
                         .clipShape(Circle())
                         .overlay(Circle().stroke(AppTheme.card, lineWidth: 3))
                         .shadow(
-                            color: canCreate ? AppTheme.newNoteFabShadow : .clear,
-                            radius: 4,
-                            y: 2
+                            color: AppTheme.fabShadow.opacity(canCreate ? 0.28 : 0),
+                            radius: 6,
+                            y: 3
                         )
                         .contentShape(Circle())
                 }
@@ -684,22 +672,20 @@ struct WorkspaceView: View {
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            VStack(spacing: 2) {
+            VStack(spacing: 4) {
                 Image(systemName: systemImage)
-                    .font(.system(size: 19, weight: active ? .semibold : .regular))
-                    .foregroundStyle(active ? AppTheme.bottomTabActive : AppTheme.secondary)
+                    .font(.system(size: 20, weight: active ? .semibold : .regular))
+                    .foregroundStyle(active ? AppTheme.accent : AppTheme.secondary)
                 Text(label)
-                    .font(active ? AppTheme.bottomNavActiveFont : AppTheme.bottomNavFont)
-                    .foregroundStyle(active ? AppTheme.bottomTabActive : AppTheme.secondary)
+                    .font(AppTheme.bottomNavFont)
+                    .foregroundStyle(active ? AppTheme.title : AppTheme.secondary)
             }
-            .padding(.top, 3)
-            .frame(width: 80, height: MobileUIMetrics.bottomNavigationHeight)
+            .frame(width: 80, height: 48)
             .overlay(alignment: .top) {
                 if active {
                     Capsule()
-                        .fill(AppTheme.bottomTabActive)
-                        .frame(width: 22, height: 2.5)
-                        .padding(.top, 2)
+                        .fill(AppTheme.accent)
+                        .frame(width: 20, height: 3)
                 }
             }
         }
@@ -803,9 +789,9 @@ struct WorkspaceView: View {
                         .foregroundStyle(AppTheme.secondary)
                     Spacer(minLength: 0)
                 }
-                .padding(.horizontal, 16)
+                .padding(.horizontal, 12)
                 .padding(.vertical, 6)
-                .background(AppTheme.background)
+                .background(AppTheme.card)
                 .transition(.move(edge: .top).combined(with: .opacity))
             }
         }

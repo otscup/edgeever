@@ -33,11 +33,8 @@ import { scrollEditorPositionIntoView } from "./use-local-tiptap-interactions";
 
 export function useLocalTiptapCommands({
   baseUrl,
-  baselineSnapshotRef,
   changeTimerRef,
   editor,
-  hasLocalMutationRef,
-  initialNativeDocRef,
   isViewer,
   isViewerRef,
   locale,
@@ -48,11 +45,8 @@ export function useLocalTiptapCommands({
   searchStateRef,
 }: {
   baseUrl: string;
-  baselineSnapshotRef: MutableRefObject<string | null>;
   changeTimerRef: MutableRefObject<number | null>;
   editor: Editor | null;
-  hasLocalMutationRef: MutableRefObject<boolean>;
-  initialNativeDocRef: MutableRefObject<EditorDoc>;
   isViewer: boolean;
   isViewerRef: MutableRefObject<boolean>;
   locale: MobileEditorLocale;
@@ -66,32 +60,12 @@ export function useLocalTiptapCommands({
     if (isViewerRef.current || !editor || editor.isDestroyed || !onChangeRef.current) {
       return;
     }
-    const hadPendingTimer = changeTimerRef.current !== null;
     if (changeTimerRef.current !== null) {
       window.clearTimeout(changeTimerRef.current);
       changeTimerRef.current = null;
     }
-    const persistable = getPersistableEditorDoc(editor.getJSON() as EditorDoc, baseUrl);
-    if (
-      !hadPendingTimer
-      && !hasLocalMutationRef.current
-      && baselineSnapshotRef.current !== null
-      && JSON.stringify(persistable) === baselineSnapshotRef.current
-    ) {
-      void onChangeRef.current(initialNativeDocRef.current);
-      return;
-    }
-    void onChangeRef.current(persistable);
-  }, [
-    baseUrl,
-    baselineSnapshotRef,
-    changeTimerRef,
-    editor,
-    hasLocalMutationRef,
-    initialNativeDocRef,
-    isViewerRef,
-    onChangeRef,
-  ]);
+    void onChangeRef.current(getPersistableEditorDoc(editor.getJSON() as EditorDoc, baseUrl));
+  }, [baseUrl, changeTimerRef, editor, isViewerRef, onChangeRef]);
 
   const setContent = useCallback((contentJsonSerialized: DOMValue) => {
     if (!editor || editor.isDestroyed || typeof contentJsonSerialized !== "string") {
@@ -99,7 +73,6 @@ export function useLocalTiptapCommands({
     }
     try {
       const parsed = JSON.parse(contentJsonSerialized) as EditorDoc;
-      initialNativeDocRef.current = parsed;
       const next = prepareNativeEditorContent(
         resolveImageSources(resolveMobileAttachmentContent(parsed), baseUrl),
         locale,
@@ -111,14 +84,10 @@ export function useLocalTiptapCommands({
       // emitted update would create a delayed stale write during screen teardown.
       editor.commands.setContent(next, { emitUpdate: false });
       clearMobileEditorUndoHistory(editor);
-      baselineSnapshotRef.current = JSON.stringify(
-        getPersistableEditorDoc(editor.getJSON() as EditorDoc, baseUrl),
-      );
-      hasLocalMutationRef.current = false;
     } catch {
       // Ignore malformed payloads from the native bridge.
     }
-  }, [baseUrl, baselineSnapshotRef, editor, hasLocalMutationRef, initialNativeDocRef, locale]);
+  }, [baseUrl, editor, locale]);
 
   const search = useCallback((query: DOMValue, requestedIndex: DOMValue) => {
     const normalizedQuery = typeof query === "string" ? query : "";

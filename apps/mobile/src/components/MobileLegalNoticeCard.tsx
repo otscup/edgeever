@@ -15,22 +15,17 @@ import { resolveMobileThemeStyles, useMobileTheme, type MobileResolvedTheme } fr
 const baseStyles = StyleSheet.create({
   footer: {
     alignItems: "center",
-    gap: 4,
-    paddingHorizontal: 12,
-    paddingTop: 6,
-  },
-  footerLinksRow: {
-    alignItems: "center",
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 6,
     justifyContent: "center",
+    paddingHorizontal: 8,
+    paddingTop: 4,
   },
   footerText: {
     color: "#94a3b8",
     fontSize: 11,
     lineHeight: 16,
-    textAlign: "center",
   },
   footerAction: {
     color: "#64748b",
@@ -61,17 +56,13 @@ const baseStyles = StyleSheet.create({
     gap: 12,
   },
   dialogTitle: {
-    color: "#2a3037",
+    color: "#0f172a",
     flex: 1,
     fontSize: 15,
     fontWeight: "700",
   },
   closeButton: {
-    alignItems: "center",
-    borderRadius: 8,
-    height: 32,
-    justifyContent: "center",
-    width: 32,
+    padding: 4,
   },
   copyright: {
     color: "#475569",
@@ -137,23 +128,22 @@ export const MobileLegalNoticeCard = () => {
     <>
       <View style={styles.footer}>
         <Text style={styles.footerText}>{EDGEEVER_COPYRIGHT_NOTICE}</Text>
-        <View style={styles.footerLinksRow}>
-          <Pressable accessibilityRole="button" hitSlop={6} onPress={() => setOpen(true)}>
-            <Text style={styles.footerAction}>{EDGEEVER_LICENSE_SPDX}</Text>
-          </Pressable>
-          <Text style={styles.footerText}>·</Text>
-          <Pressable accessibilityRole="link" hitSlop={6} onPress={() => openLegalUrl(EDGEEVER_SOURCE_URL)}>
-            <Text style={styles.footerAction}>{legal.sourceCode}</Text>
-          </Pressable>
-        </View>
+        <Text style={styles.footerText}>·</Text>
+        <Pressable accessibilityRole="button" onPress={() => setOpen(true)}>
+          <Text style={styles.footerAction}>{EDGEEVER_LICENSE_SPDX}</Text>
+        </Pressable>
+        <Text style={styles.footerText}>·</Text>
+        <Pressable accessibilityRole="link" onPress={() => openLegalUrl(EDGEEVER_SOURCE_URL)}>
+          <Text style={styles.footerAction}>{legal.sourceCode}</Text>
+        </Pressable>
       </View>
 
       <Modal animationType="fade" onRequestClose={() => setOpen(false)} transparent visible={open}>
         <Pressable onPress={() => setOpen(false)} style={styles.backdrop}>
-          <Pressable onPress={(event) => event.stopPropagation()} style={styles.dialog}>
+          <Pressable style={styles.dialog}>
             <View style={styles.dialogHeader}>
               <Text style={styles.dialogTitle}>{legal.title}</Text>
-              <Pressable accessibilityRole="button" hitSlop={10} onPress={() => setOpen(false)} style={styles.closeButton}>
+              <Pressable accessibilityRole="button" onPress={() => setOpen(false)} style={styles.closeButton}>
                 <X color="#64748b" size={18} />
               </Pressable>
             </View>

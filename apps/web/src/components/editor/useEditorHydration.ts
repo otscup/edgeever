@@ -1,6 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, type Dispatch, type MutableRefObject, type SetStateAction } from "react";
+import { useEffect, type Dispatch, type MutableRefObject, type SetStateAction } from "react";
 import type { Editor } from "@tiptap/react";
-import type { Transaction } from "@tiptap/pm/state";
 import {
   docToMarkdown,
   getFrontMatterSource,
@@ -61,8 +60,6 @@ import {
   shouldInsertPendingEditorFiles,
   usablePendingInsertFiles,
 } from "./editor-pending-insert";
-import { resetEditorScrollPosition } from "./editor-mode-scroll";
-import type { MarkdownSourceEditorRef } from "./MarkdownSourceEditor";
 import type { ImagePreviewRequestDetail } from "./ResizableImage";
 import type { useEditorMarkdownMode } from "./useEditorMarkdownMode";
 import type { EditorSavePhase } from "./useEditorSaveStatus";
@@ -107,8 +104,6 @@ type UseEditorHydrationParams = {
   hasUnsavedChangesRef: MutableRefObject<boolean>;
   mobileTextAreaRef: MutableRefObject<MobilePlainTextElement | null>;
   editorScrollContainerRef: MutableRefObject<HTMLDivElement | null>;
-  markdownSourceEditorRef: MutableRefObject<MarkdownSourceEditorRef | null>;
-  editorInstanceKey: string | null;
   handledPluginNavigationRequestRef: MutableRefObject<number>;
   setIsMobileViewport: Dispatch<SetStateAction<boolean>>;
   setIsDesktopColumn: Dispatch<SetStateAction<boolean>>;
@@ -171,8 +166,6 @@ export function useEditorHydration({
   hasUnsavedChangesRef,
   mobileTextAreaRef,
   editorScrollContainerRef,
-  markdownSourceEditorRef,
-  editorInstanceKey,
   handledPluginNavigationRequestRef,
   setIsMobileViewport,
   setIsDesktopColumn,
@@ -384,7 +377,7 @@ export function useEditorHydration({
     // Hydration leaves the editor non-editable until a later effect calls
     // setEditable. That later effect does not re-render, so waiting on
     // editor.isEditable here would drop the screenshot forever.
-    if (!editor.isEditable) editor.setEditable(true, false);
+    if (!editor.isEditable) editor.setEditable(true);
     if (!insertResourceFiles(files)) return;
     onPendingInsertFilesConsumed?.();
   }, [
@@ -439,21 +432,6 @@ export function useEditorHydration({
     useMarkdownSourceEditor,
   ]);
 
-  const previousEditorInstanceKeyRef = useRef(editorInstanceKey);
-  const resetScrollPositions = () => resetEditorScrollPosition(
-    editorScrollContainerRef.current,
-    markdownSourceEditorRef.current?.getScrollContainer(),
-    mobileTextAreaRef.current,
-  );
-
-  useLayoutEffect(() => {
-    if (previousEditorInstanceKeyRef.current === editorInstanceKey) {
-      return;
-    }
-    previousEditorInstanceKeyRef.current = editorInstanceKey;
-    resetScrollPositions();
-  }, [editorInstanceKey, editorScrollContainerRef, markdownSourceEditorRef, mobileTextAreaRef]);
-
   useEffect(() => {
     const currentEditor = editorRef.current;
     let cancelled = false;
@@ -476,7 +454,6 @@ export function useEditorHydration({
         releaseEditorMedia(currentEditor);
         currentEditor.commands.clearContent();
       }
-      resetScrollPositions();
       return;
     }
 
@@ -513,7 +490,6 @@ export function useEditorHydration({
           currentEditor.commands.setContent(immediateDraft.contentJson);
         }
       }
-      resetScrollPositions();
       appliedEditorSourceKeyRef.current = immediateDraft.sourceKey;
       hydratedMemoIdRef.current = memo.id;
       setHydratedEditorMemoId(memo.id);
@@ -790,7 +766,7 @@ export function useEditorHydration({
 
   useEffect(() => {
     if (isEditorReady(editor)) {
-      const nextEditable = Boolean(
+      editor.setEditable(Boolean(
         memo
         && !effectiveReadOnly
         && isEditorInstanceHydratedForMemo(
@@ -798,13 +774,7 @@ export function useEditorHydration({
           hydratedEditorMemoId,
           memo.id,
         ),
-      );
-      if (Boolean(editor.options.editable) !== nextEditable) {
-        editor.setEditable(nextEditable, false);
-        editor.view.dispatch(
-          editor.state.tr.setMeta("addToHistory", false).setMeta("preventUpdate", true),
-        );
-      }
+      ));
     }
   }, [editor, editorInstanceMemoIdentityRef, effectiveReadOnly, hydratedEditorMemoId, memo]);
 
@@ -814,20 +784,11 @@ export function useEditorHydration({
     }
 
     let previousProperties = getFrontMatterSource(editor.getJSON() as TiptapDoc);
-    const persistDraft = ({
-      transaction,
-      appendedTransactions,
-    }: {
-      transaction?: Transaction;
-      appendedTransactions?: readonly Transaction[];
-    } = {}) => {
+    const persistDraft = () => {
       const source = getFrontMatterSource(editor.getJSON() as TiptapDoc);
       if (source !== previousProperties) applyPropertyFields(source);
       previousProperties = source;
-      const docChanged = !transaction
-        || transaction.docChanged
-        || Boolean(appendedTransactions?.some((item) => item.docChanged));
-      if (hydratingRef.current || memoRef.current?.isDeleted || !docChanged) {
+      if (hydratingRef.current || memoRef.current?.isDeleted) {
         return;
       }
       void persistCurrentDraft();

@@ -169,7 +169,7 @@ export const NotebookAppearanceSelector = ({
               style={[styles.notebookIconChip, selected && styles.notebookIconChipActive]}
             >
               <Feather
-                color={selected ? "#2a3037" : "#64748b"}
+                color={selected ? "#059669" : "#64748b"}
                 name={resolveMobileNotebookFeatherIcon(iconId)}
                 size={15}
               />
@@ -331,22 +331,22 @@ export const NotebookPickerModal = ({
   return (
     <Modal animationType="fade" onRequestClose={onClose} transparent visible={visible}>
       <Pressable onPress={onClose} style={styles.actionSheetBackdrop}>
-        <Pressable onPress={(event) => event.stopPropagation()} style={[styles.actionSheet, styles.notebookPickerSheet, { paddingBottom: Math.max(12, safeAreaInsets.bottom) }]}>
+        <Pressable style={[styles.actionSheet, styles.notebookPickerSheet, { paddingBottom: Math.max(8, safeAreaInsets.bottom) }]}>
           <View style={styles.actionSheetHandle} />
           <View style={styles.notebookPickerHeader}>
             <View style={styles.notebookPickerHeaderText}>
               <Text style={styles.actionSheetTitle}>{title ?? "切换笔记本"}</Text>
               {(!title || activeNotebookId) && <Text style={styles.panelLabel}>{translate(`当前：${activeNotebookName}`)}</Text>}
             </View>
-            <Pressable accessibilityLabel="关闭" accessibilityRole="button" hitSlop={6} onPress={onClose} style={styles.notebookPickerCloseButton}>
-              <X color="#2a3037" size={20} />
+            <Pressable accessibilityLabel="关闭" accessibilityRole="button" onPress={onClose} style={styles.notebookPickerCloseButton}>
+              <X color="#0f172a" size={20} />
             </Pressable>
           </View>
 
           {onCreate ? (
             <View style={styles.notebookCreateWrap}>
               <Pressable accessibilityLabel="新建笔记本" accessibilityRole="button" onPress={() => { setCreating((value) => !value); setCreateError(""); }} style={styles.notebookCreateToggle}>
-                <Plus color="#2a3037" size={18} />
+                <Plus color="#059669" size={18} />
                 <Text style={styles.notebookCreateToggleText}>新建笔记本</Text>
               </Pressable>
               {creating ? (
@@ -381,7 +381,6 @@ export const NotebookPickerModal = ({
             contentContainerStyle={styles.notebookPickerContent}
             onLayout={selectedScroll.onViewportLayout}
             ref={selectedScroll.scrollRef}
-            showsVerticalScrollIndicator={false}
             style={styles.notebookPickerScroll}
           >
           <View style={styles.notebookPickerSearchBox}>
@@ -417,7 +416,7 @@ export const NotebookPickerModal = ({
                 全部笔记
               </Text>
             </View>
-            {activeNotebookId === ALL_NOTES_ID ? <Check color="#2a3037" size={18} /> : null}
+            {activeNotebookId === ALL_NOTES_ID ? <Check color="#0f172a" size={18} /> : null}
           </Pressable>
           ) : null}
 
@@ -498,7 +497,7 @@ export const NotebookPickerModal = ({
                       <Sliders color={presentation.rowBackgroundColor ? "#ffffff" : "#64748b"} size={15} />
                     </Pressable>
                   ) : null}
-                  {activeNotebookId === notebook.id ? <Check color={presentation.rowBackgroundColor ? "#ffffff" : "#2a3037"} size={18} /> : null}
+                  {activeNotebookId === notebook.id ? <Check color={presentation.rowBackgroundColor ? "#ffffff" : "#0f172a"} size={18} /> : null}
                 </View>
                 {isEditingAppearance && onUpdateAppearance ? (
                   <View style={[styles.notebookAppearanceEditorCard, depth > 0 && { marginLeft: Math.min(depth * 18, 54) }]}>
@@ -636,10 +635,10 @@ export const SmartTagButton = ({
       style={[styles.smartTagButton, status === "success" && styles.smartTagButtonSuccess, unavailable && styles.buttonDisabled]}
     >
       {status === "loading"
-        ? <ActivityIndicator color="#525b66" size="small" />
+        ? <ActivityIndicator color="#047857" size="small" />
         : status === "success"
-          ? <Check color="#2a3037" size={17} />
-          : <TagPlus color="#363c44" size={18} />}
+          ? <Check color="#047857" size={17} />
+          : <TagPlus color="#047857" size={18} />}
     </Pressable>
   );
 };
@@ -705,31 +704,29 @@ export const TagPickerModal = ({
     setSearchText("");
   };
 
-  const isSingleSelect = maxSelections === 1;
-
   return (
     <Modal animationType="fade" onRequestClose={onClose} transparent visible={visible}>
       <Pressable onPress={onClose} style={styles.actionSheetBackdrop}>
-        <Pressable onPress={(event) => event.stopPropagation()} style={[styles.actionSheet, styles.notebookPickerSheet, { paddingBottom: Math.max(12, safeAreaInsets.bottom) }]}>
+        <Pressable style={[styles.actionSheet, styles.notebookPickerSheet, { paddingBottom: Math.max(8, safeAreaInsets.bottom) }]}>
           <View style={styles.actionSheetHandle} />
           <View style={styles.notebookPickerHeader}>
             <View style={styles.notebookPickerHeaderText}>
               <Text style={styles.actionSheetTitle}>{translate(title)}</Text>
               <Text style={styles.panelLabel}>{translate(description)}</Text>
             </View>
-            <Pressable accessibilityLabel="关闭" accessibilityRole="button" disabled={disabled} hitSlop={6} onPress={onClose} style={styles.notebookPickerCloseButton}>
-              <X color="#2a3037" size={20} />
+            <Pressable accessibilityLabel="关闭" accessibilityRole="button" disabled={disabled} onPress={onClose} style={styles.notebookPickerCloseButton}>
+              <X color="#0f172a" size={20} />
             </Pressable>
           </View>
 
-          <ScrollView contentContainerStyle={styles.notebookPickerContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} style={styles.notebookPickerScroll}>
+          <ScrollView contentContainerStyle={styles.notebookPickerContent} keyboardShouldPersistTaps="handled" style={styles.notebookPickerScroll}>
             {headerContent}
             {selectedTags.length > 0 ? (
               <View accessibilityLabel="已选标签" style={styles.tagPickerSelectedList}>
                 {selectedTags.map((tag) => (
                   <Pressable key={tag} accessibilityLabel={`移除标签 ${tag}`} accessibilityRole="button" disabled={disabled} onPress={() => toggleTag(tag)} style={styles.tagPickerChip}>
                     <Text style={styles.tagPickerChipText}>#{tag}</Text>
-                    <X color="#363c44" size={14} />
+                    <X color="#047857" size={14} />
                   </Pressable>
                 ))}
               </View>
@@ -758,7 +755,7 @@ export const TagPickerModal = ({
             </View>
 
             {tagsQuery.isLoading ? (
-              <ActivityIndicator color="#525b66" style={styles.tagPickerLoading} />
+              <ActivityIndicator color="#16a06e" style={styles.tagPickerLoading} />
             ) : visibleTags.length === 0 ? (
               <View style={styles.emptyInlinePanel}>
                 <Tag color="#94a3b8" size={28} />
@@ -776,14 +773,11 @@ export const TagPickerModal = ({
                   onPress={() => toggleTag(tag.name)}
                   style={[styles.notebookPickerRow, selected && styles.notebookPickerRowActive]}
                 >
-                  {!isSingleSelect ? (
-                    <View style={[styles.tagPickerCheckbox, selected && styles.tagPickerCheckboxSelected]}>
-                      {selected ? <Check color="#ffffff" size={14} /> : null}
-                    </View>
-                  ) : null}
+                  <View style={[styles.tagPickerCheckbox, selected && styles.tagPickerCheckboxSelected]}>
+                    {selected ? <Check color="#ffffff" size={14} /> : null}
+                  </View>
                   <Text numberOfLines={1} style={styles.tagPickerRowText}>#{tag.name}</Text>
                   <Text style={styles.panelLabel}>{translate(`${tag.memoCount} 条笔记`)}</Text>
-                  {isSingleSelect && selected ? <Check color="#2a3037" size={18} /> : null}
                 </Pressable>
               );
             })}
@@ -796,7 +790,7 @@ export const TagPickerModal = ({
 };
 
 export const MoveSelectionModal = ({
-  bottomOffset: _bottomOffset,
+  bottomOffset,
   isMoving,
   notebooks,
   onClose,
@@ -805,7 +799,7 @@ export const MoveSelectionModal = ({
   selectedNotebookId,
   visible,
 }: {
-  bottomOffset?: number;
+  bottomOffset: number;
   isMoving: boolean;
   notebooks: Notebook[];
   onClose: () => void;
@@ -814,7 +808,6 @@ export const MoveSelectionModal = ({
   selectedNotebookId: string;
   visible: boolean;
 }) => {
-  const safeAreaInsets = useSafeAreaInsets();
   const [searchText, setSearchText] = useState("");
   const notebookOptions = flattenNotebooks(notebooks);
   const selectedScroll = useAutoCenterSelectedScrollRow(visible, selectedNotebookId);
@@ -827,23 +820,20 @@ export const MoveSelectionModal = ({
 
   return (
     <Modal animationType="fade" onRequestClose={onClose} transparent visible={visible}>
-      <Pressable onPress={onClose} style={styles.actionSheetBackdrop}>
-        <Pressable
-          onPress={(event) => event.stopPropagation()}
-          style={[styles.listActionSheet, styles.moveSelectionSheet, { paddingBottom: Math.max(12, safeAreaInsets.bottom) }]}
-        >
+      <Pressable onPress={onClose} style={[styles.actionSheetBackdrop, { paddingBottom: bottomOffset }]}>
+        <Pressable style={[styles.listActionSheet, styles.moveSelectionSheet]}>
           <View style={styles.actionSheetHandle} />
           <View style={styles.listActionSheetHeader}>
             <View style={styles.listActionSheetHeaderText}>
               <Text style={styles.actionSheetTitle}>移动到笔记本</Text>
               <Text style={styles.actionSheetSubtitle}>{selectedCount > 0 ? `已选择 ${selectedCount} 条` : "选择笔记"}</Text>
             </View>
-            <Pressable accessibilityLabel="关闭" accessibilityRole="button" hitSlop={6} onPress={onClose} style={styles.sheetCloseButton}>
-              <X color="#2a3037" size={18} />
+            <Pressable accessibilityLabel="关闭" accessibilityRole="button" onPress={onClose} style={styles.sheetCloseButton}>
+              <X color="#0f172a" size={18} />
             </Pressable>
           </View>
           <View style={styles.moveSelectionSearch}>
-            <View style={styles.notebookPickerSearchBox}>
+            <View style={styles.searchBox}>
               <Search color="#64748b" size={18} />
               <TextInput
                 autoCapitalize="none"
@@ -851,11 +841,11 @@ export const MoveSelectionModal = ({
                 onChangeText={setSearchText}
                 placeholder="搜索笔记本"
                 placeholderTextColor="#94a3b8"
-                style={styles.notebookPickerSearchInput}
+                style={styles.searchInput}
                 value={searchText}
               />
               {searchText ? (
-                <Pressable hitSlop={6} onPress={() => setSearchText("")}>
+                <Pressable onPress={() => setSearchText("")}>
                   <X color="#64748b" size={18} />
                 </Pressable>
               ) : null}
@@ -865,7 +855,6 @@ export const MoveSelectionModal = ({
             contentContainerStyle={styles.moveSelectionList}
             onLayout={selectedScroll.onViewportLayout}
             ref={selectedScroll.scrollRef}
-            showsVerticalScrollIndicator={false}
             style={styles.listActionSheetScroll}
           >
             <NotebookTreeOptionRows
@@ -882,7 +871,7 @@ export const MoveSelectionModal = ({
               selectedNotebookId={selectedNotebookId}
               onRowLayout={selectedScroll.onRowLayout}
             />
-            {isMoving ? <ActivityIndicator color="#525b66" style={styles.listLoadingFooter} /> : null}
+            {isMoving ? <ActivityIndicator color="#0f172a" style={styles.listLoadingFooter} /> : null}
           </ScrollView>
         </Pressable>
       </Pressable>
@@ -967,7 +956,7 @@ const NotebookTreeOptionRows = ({
             </Pressable>
           ) : !collapsible ? (
             <View style={styles.notebookTreeTogglePlaceholder}>
-              <Folder color={selectedNotebookId === notebook.id ? "#2a3037" : "#64748b"} size={17} />
+              <Folder color={selectedNotebookId === notebook.id ? "#059669" : "#64748b"} size={17} />
             </View>
           ) : (
             <View style={styles.notebookTreeTogglePlaceholder} />
@@ -978,7 +967,7 @@ const NotebookTreeOptionRows = ({
             </Text>
             {showMemoCount ? <Text style={styles.panelLabel}>{notebook.memoCount} 条笔记</Text> : null}
           </Pressable>
-          {selectedNotebookId === notebook.id ? <Check color="#2a3037" size={18} /> : null}
+          {selectedNotebookId === notebook.id ? <Check color={compact ? "#059669" : "#0f172a"} size={18} /> : null}
         </View>
       ))}
     </View>

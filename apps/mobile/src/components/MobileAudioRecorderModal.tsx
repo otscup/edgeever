@@ -6,7 +6,7 @@ import {
 } from "expo-audio";
 import { File as ExpoFile } from "expo-file-system";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Modal, StyleSheet, View } from "react-native";
+import { ActivityIndicator, Modal, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   MIN_AUDIO_RECORDING_DURATION_MS,
@@ -17,7 +17,7 @@ import {
 import type { MobileImageUploadAsset } from "../lib/mobile-image-upload";
 import { useMobileLocale } from "../lib/mobile-locale";
 import { resolveMobileThemeStyles, useMobileTheme } from "../lib/mobile-theme";
-import { ActivityIndicator, Mic, Pause, Play, Square, X } from "./icons";
+import { Mic, Pause, Play, Square, X } from "./icons";
 import { Pressable, Text } from "./LocalizedText";
 
 type RecorderPhase = "preparing" | "recording" | "paused" | "finishing" | "error";
@@ -173,7 +173,6 @@ const AudioRecorderSession = ({
           <Pressable
             accessibilityLabel={copy.close}
             accessibilityRole="button"
-            hitSlop={8}
             onPress={() => { void handleCancel(); }}
             style={styles.closeButton}
           >
@@ -184,7 +183,7 @@ const AudioRecorderSession = ({
         <View style={styles.body}>
           <View style={styles.statusRow}>
             {phase === "preparing" || phase === "finishing" ? (
-              <ActivityIndicator color="#2a3037" size="small" />
+              <ActivityIndicator color="#0f172a" size="small" />
             ) : (
               <View style={[styles.statusDot, phase === "recording" ? styles.statusDotLive : styles.statusDotIdle]} />
             )}
@@ -223,9 +222,9 @@ const AudioRecorderSession = ({
                   style={[styles.secondaryButton, !isActive && styles.buttonDisabled]}
                 >
                   {phase === "paused" ? (
-                    <Play color="#2a3037" size={16} />
+                    <Play color="#0f172a" size={16} />
                   ) : (
-                    <Pause color="#2a3037" size={16} />
+                    <Pause color="#0f172a" size={16} />
                   )}
                   <Text style={styles.secondaryButtonText}>
                     {phase === "paused" ? copy.resume : copy.pause}
@@ -299,7 +298,7 @@ const baseStyles = StyleSheet.create({
     paddingRight: 12,
   },
   title: {
-    color: "#2a3037",
+    color: "#0f172a",
     fontSize: 17,
     fontWeight: "700",
     lineHeight: 23,
@@ -345,7 +344,7 @@ const baseStyles = StyleSheet.create({
     fontWeight: "600",
   },
   timer: {
-    color: "#2a3037",
+    color: "#0f172a",
     fontSize: 38,
     fontVariant: ["tabular-nums"],
     fontWeight: "700",
@@ -377,13 +376,13 @@ const baseStyles = StyleSheet.create({
     paddingHorizontal: 14,
   },
   secondaryButtonText: {
-    color: "#2a3037",
+    color: "#0f172a",
     fontSize: 15,
     fontWeight: "600",
   },
   primaryButton: {
     alignItems: "center",
-    backgroundColor: "#2a3037",
+    backgroundColor: "#334155",
     borderRadius: 12,
     flex: 1,
     flexDirection: "row",

@@ -7,7 +7,6 @@ import {
   Text,
   View,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   resolveTableSelectOptionColor,
   type NamedTableView,
@@ -302,7 +301,7 @@ export function MobileStructuredTableBoardView({
             </View>
             {!readOnly && !recordLimitReached ? (
               <Pressable
-                hitSlop={10}
+                hitSlop={8}
                 onPress={() => onAddInLane({ [board.field.id]: lane.optionValue })}
                 style={[styles.laneAddBtn, { backgroundColor: theme.surfaceBg, borderColor: theme.borderColor }]}
               >
@@ -459,7 +458,6 @@ export function MobileTableViewPickerModal({
   onSelect: (viewId: string) => void;
   onClose: () => void;
 }) {
-  const insets = useSafeAreaInsets();
   const describeLayout = (view: NamedTableView) => {
     const type = view.layout?.type;
     if (type === "board") return { label: copy.layoutBoard, icon: LayoutTemplate };
@@ -474,14 +472,7 @@ export function MobileTableViewPickerModal({
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable style={styles.sheetBackdrop} onPress={onClose}>
         <Pressable
-          style={[
-            styles.sheetPanel,
-            {
-              backgroundColor: theme.surfaceBg,
-              borderColor: theme.borderColor,
-              paddingBottom: Math.max(24, insets.bottom + 12),
-            },
-          ]}
+          style={[styles.sheetPanel, { backgroundColor: theme.surfaceBg, borderColor: theme.borderColor }]}
           onPress={(event) => event.stopPropagation?.()}
         >
           <View style={[styles.sheetHeader, { borderBottomColor: theme.hairlineColor }]}>

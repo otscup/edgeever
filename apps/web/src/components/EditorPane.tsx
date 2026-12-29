@@ -500,8 +500,6 @@ const RichEditorPane = ({
     hasUnsavedChangesRef: saveStatus.hasUnsavedChangesRef,
     mobileTextAreaRef,
     editorScrollContainerRef,
-    markdownSourceEditorRef: mdMode.markdownSourceEditorRef,
-    editorInstanceKey: editorInstanceMemoKey,
     handledPluginNavigationRequestRef,
     setIsMobileViewport: prefs.setIsMobileViewport,
     setIsDesktopColumn: prefs.setIsDesktopColumn,
@@ -874,7 +872,6 @@ const RichEditorPane = ({
           markdownMenuAnchorRef={selectionAi.markdownMenuAnchorRef}
           richTableEditBlocked={richTableEditBlocked}
           markdownSourceEditorRef={mdMode.markdownSourceEditorRef}
-          editorInstanceKey={editorInstanceMemoKey}
           noteSearchHighlightQuery={noteSearch.highlightQuery}
           noteSearchHighlightIndex={noteSearch.highlightIndex}
           noteSearchHighlightRegex={noteSearch.highlightRegex}

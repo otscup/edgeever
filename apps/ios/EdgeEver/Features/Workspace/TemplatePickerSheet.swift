@@ -34,14 +34,12 @@ struct CreateChoiceSheet: View {
                     Image(systemName: "xmark")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(AppTheme.title)
-                        .frame(minWidth: 44, minHeight: 44)
-                        .contentShape(Rectangle())
+                        .frame(width: 38, height: 38)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(env.preferences.t("关闭", en: "Close", pl: "Zamknij"))
             }
-            .padding(.leading, 12)
-            .padding(.trailing, 4)
+            .padding(.horizontal, 12)
             .frame(minHeight: 48)
             .overlay(alignment: .bottom) {
                 Rectangle().fill(AppTheme.border).frame(height: 1)
@@ -74,7 +72,6 @@ struct CreateChoiceSheet: View {
             .padding(.bottom, 12)
         }
         .background(AppTheme.card)
-        .preferredColorScheme(env.preferences.colorScheme)
         .presentationDetents([.height(280)])
         .presentationDragIndicator(.hidden)
         .accessibilityIdentifier("createChoiceSheet")
@@ -156,14 +153,12 @@ struct TemplatePickerSheet: View {
                     Image(systemName: "xmark")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(AppTheme.title)
-                        .frame(minWidth: 44, minHeight: 44)
-                        .contentShape(Rectangle())
+                        .frame(width: 38, height: 38)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(env.preferences.t("关闭", en: "Close", pl: "Zamknij"))
             }
-            .padding(.leading, 12)
-            .padding(.trailing, 4)
+            .padding(.horizontal, 12)
             .padding(.bottom, 10)
             .overlay(alignment: .bottom) {
                 Rectangle().fill(AppTheme.border).frame(height: 1)
@@ -213,7 +208,6 @@ struct TemplatePickerSheet: View {
             }
         }
         .background(AppTheme.card)
-        .preferredColorScheme(env.preferences.colorScheme)
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.hidden)
         .accessibilityIdentifier("templatePickerSheet")

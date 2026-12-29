@@ -65,7 +65,6 @@ export const AppDialogProvider = ({ children }: { children: ReactNode }) => {
             <Pressable
               accessibilityLabel="关闭"
               accessibilityRole="button"
-              hitSlop={6}
               onPress={() => dismiss(Boolean(cancelButton))}
               style={styles.closeButton}
             >
@@ -78,7 +77,7 @@ export const AppDialogProvider = ({ children }: { children: ReactNode }) => {
               ]}>
                 {destructive
                   ? <AlertTriangle color="#be123c" size={20} />
-                  : <ShieldCheck color={primary ? "#2a3037" : "#64748b"} size={20} />}
+                  : <ShieldCheck color={primary ? "#047857" : "#64748b"} size={20} />}
               </View>
               <View style={styles.copy}>
                 <Text accessibilityRole="header" style={styles.title}>{request?.title ?? ""}</Text>
@@ -89,7 +88,7 @@ export const AppDialogProvider = ({ children }: { children: ReactNode }) => {
               {[...buttons].reverse().map((button, index) => {
                 const isDestructive = button.style === "destructive";
                 const isCancel = button.style === "cancel";
-                const iconColor = isCancel ? "#2a3037" : "#ffffff";
+                const iconColor = isCancel ? "#0f172a" : "#ffffff";
                 return (
                   <Pressable
                     accessibilityRole="button"
@@ -138,7 +137,7 @@ const baseStyles = StyleSheet.create({
     elevation: 16,
     maxWidth: 448,
     overflow: "hidden",
-    shadowColor: "#2a3037",
+    shadowColor: "#0f172a",
     shadowOffset: { width: 0, height: 12 },
     shadowOpacity: 0.22,
     shadowRadius: 24,
@@ -180,14 +179,14 @@ const baseStyles = StyleSheet.create({
     backgroundColor: "#f1f5f9",
   },
   iconCirclePrimary: {
-    backgroundColor: "#f1f5f9",
+    backgroundColor: "#ecfdf5",
   },
   copy: {
     flex: 1,
     minWidth: 0,
   },
   title: {
-    color: "#2a3037",
+    color: "#0f172a",
     fontSize: 16,
     fontWeight: "700",
     lineHeight: 22,
@@ -217,8 +216,8 @@ const baseStyles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   buttonPrimary: {
-    backgroundColor: "#2a3037",
-    borderColor: "#2a3037",
+    backgroundColor: "#0f172a",
+    borderColor: "#0f172a",
   },
   buttonDanger: {
     backgroundColor: "#e11d48",
@@ -239,6 +238,6 @@ const baseStyles = StyleSheet.create({
     color: "#ffffff",
   },
   buttonTextOutline: {
-    color: "#2a3037",
+    color: "#0f172a",
   },
 });

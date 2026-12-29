@@ -39,8 +39,7 @@ struct ListActionsSheet: View {
                     Image(systemName: "xmark")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(AppTheme.title)
-                        .frame(minWidth: 44, minHeight: 44)
-                        .contentShape(Rectangle())
+                        .frame(width: 38, height: 38)
                 }
                 .buttonStyle(.plain)
             }
@@ -166,8 +165,7 @@ struct ListActionsSheet: View {
             }
         }
         .background(AppTheme.card)
-        .preferredColorScheme(env.preferences.colorScheme)
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.medium])
         .presentationDragIndicator(.hidden)
         .presentationCornerRadius(MobileUIMetrics.floatingSheetCornerRadius)
     }
@@ -228,7 +226,7 @@ struct ListActionsSheet: View {
                     if active {
                         Image(systemName: "checkmark")
                             .font(.system(size: 11, weight: .bold))
-                            .foregroundStyle(AppTheme.primaryActionText)
+                            .foregroundStyle(.white)
                     }
                 }
                 .opacity(active ? 1 : 0)

@@ -7,8 +7,6 @@ struct RootView: View {
         Group {
             if env.session.isLoading {
                 ProgressView(env.preferences.t("启动中…", en: "Starting…", ja: "起動しています…", pl: "Uruchamianie…"))
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(AppTheme.background.ignoresSafeArea())
             } else if env.session.isSignedIn {
                 if env.session.isMfaRebindRequired {
                     ForcedTotpRebindView()
@@ -19,7 +17,6 @@ struct RootView: View {
                 LoginView()
             }
         }
-        .preferredColorScheme(env.preferences.colorScheme)
         .task {
             await env.bootstrap()
             await AutoLogin.attemptIfConfigured(env: env)

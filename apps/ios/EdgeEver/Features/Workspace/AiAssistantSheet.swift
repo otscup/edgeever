@@ -225,15 +225,12 @@ struct AiAssistantSheet: View {
                                         .stroke(AppTheme.cardBorder, lineWidth: 1)
                                 }
 
-                                Button(action: refine) {
-                                    Text(env.preferences.t("调整", en: "Refine", pl: "Dopracuj"))
-                                        .font(.system(size: 14, weight: .bold))
-                                        .foregroundStyle(AppTheme.primaryActionText)
-                                }
-                                .buttonStyle(.borderedProminent)
-                                .tint(AppTheme.charcoalAction)
-                                .frame(height: 44)
-                                .disabled(refineInstruction.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                                Button(env.preferences.t("调整", en: "Refine", pl: "Dopracuj"), action: refine)
+                                    .font(.system(size: 14, weight: .bold))
+                                    .buttonStyle(.borderedProminent)
+                                    .tint(AppTheme.accent)
+                                    .frame(height: 44)
+                                    .disabled(refineInstruction.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                             }
                         }
                     }
@@ -285,7 +282,6 @@ struct AiAssistantSheet: View {
         }
         .onDisappear { streamTask?.cancel() }
         .task { await loadPrompts() }
-        .preferredColorScheme(env.preferences.colorScheme)
     }
 
     private var actionPicker: some View {
@@ -439,11 +435,10 @@ struct AiAssistantSheet: View {
                 } label: {
                     Label(env.preferences.t("停止", en: "Stop", pl: "Zatrzymaj"), systemImage: "stop.fill")
                         .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(AppTheme.primaryActionText)
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(AppTheme.charcoalAction)
+                .tint(AppTheme.accent)
             } else {
                 Button {
                     generate()
@@ -455,11 +450,10 @@ struct AiAssistantSheet: View {
                         systemImage: output.isEmpty ? "sparkles" : "arrow.clockwise"
                     )
                     .font(.system(size: 15, weight: .bold))
-                    .foregroundStyle(AppTheme.primaryActionText)
                     .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(AppTheme.charcoalAction)
+                .tint(AppTheme.accent)
                 .disabled(isApplying || (selectedPrompt == nil && action == .custom && customInstruction.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
             }
         }

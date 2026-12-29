@@ -131,7 +131,7 @@ struct MemoEditView: View {
                     HStack(spacing: 12) {
                         Text(env.preferences.t("AI 已更新选中内容。", en: "AI updated the selection.", pl: "AI zaktualizowało zaznaczenie."))
                             .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(AppTheme.primaryActionText)
+                            .foregroundStyle(.white)
                         Spacer(minLength: 0)
                         Button(env.preferences.t("撤销", en: "Undo", pl: "Cofnij")) {
                             Task {
@@ -145,12 +145,11 @@ struct MemoEditView: View {
                             }
                         }
                         .font(.system(size: 13, weight: .bold))
-                        .foregroundStyle(AppTheme.primaryActionText)
-                        .underline()
+                        .foregroundStyle(Color(red: 0.43, green: 0.91, blue: 0.72))
                     }
                     .padding(.horizontal, 14)
                     .frame(minHeight: 48)
-                    .background(AppTheme.charcoalAction)
+                    .background(Color(red: 0.06, green: 0.09, blue: 0.16))
                     .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
                     .shadow(color: .black.opacity(0.22), radius: 14, y: 6)
                     .padding(.horizontal, 14)
