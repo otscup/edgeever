@@ -46,7 +46,6 @@ struct MemoDetailView: View {
     @State private var activeOutlinePos: Int? = nil
     @State private var collapsedOutlinePositions: Set<Int> = []
     @State private var showNoteIdCopied = false
-    @State private var showMarkdownCopied = false
     @State private var showAiAssistant = false
     @State private var showNotebookPicker = false
     @State private var showTagPicker = false
@@ -366,10 +365,6 @@ struct MemoDetailView: View {
                     exportMemoImage(memo, format: "jpeg")
                 }
                 .disabled(imageExporting || !bodyReady)
-                Button(env.preferences.t("复制 Markdown", en: "Copy Markdown", pl: "Kopiuj Markdown")) {
-                    UIPasteboard.general.string = memo.contentMarkdown
-                    showMarkdownCopied = true
-                }
                 Button(
                     isTemporaryMemoId(memo.id)
                         ? env.preferences.t("同步后可复制笔记 ID", en: "Copy note ID after sync", pl: "Identyfikator notatki można skopiować po synchronizacji")
@@ -392,12 +387,6 @@ struct MemoDetailView: View {
             Button(env.preferences.t("取消", en: "Cancel", pl: "Anuluj"), role: .cancel) {}
         } message: {
             Text(env.preferences.t("笔记将移入回收站。", en: "The note will move to trash.", pl: "Notatka zostanie przeniesiona do kosza."))
-        }
-        .alert(
-            env.preferences.t("已复制 Markdown", en: "Markdown copied", pl: "Skopiowano Markdown"),
-            isPresented: $showMarkdownCopied
-        ) {
-            Button(env.preferences.t("好", en: "OK", pl: "OK"), role: .cancel) {}
         }
         .alert(
             env.preferences.t("笔记 ID 已复制", en: "Note ID copied", pl: "Skopiowano identyfikator notatki"),
